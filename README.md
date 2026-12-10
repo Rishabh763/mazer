@@ -1,136 +1,155 @@
-<h1 align="center">Mazer Dashboard</h1>
+# Nimbus Commerce Admin (built on Mazer)
 
-![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
+A customized version of [Mazer](https://github.com/zuramai/mazer), the free Bootstrap 5 admin template, turned into a data-driven **e-commerce operations dashboard**. Every number, chart, table and card on the new pages comes from external data: either a static `data.json` file or a REST API (mocked with json-server). Nothing is hard-coded in the HTML.
 
-<p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>
-<div align="center">
+> Front-End Skill Assessment (Task 3). Original Mazer README: [README_MAZER.md](README_MAZER.md)
 
-[![All Contributors](https://img.shields.io/github/contributors/zuramai/mazer)](https://github.com/zuramai/mazer/graphs/contributors)
-![GitHub last commit](https://img.shields.io/github/last-commit/zuramai/mazer.svg)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/zuramai/mazer)
-[![License](https://img.shields.io/github/license/zuramai/mazer.svg)](LICENSE)
+![Dashboard](docs/screenshots/dashboard.png)
 
-</div>
+| Orders | Order detail modal | Products |
+|---|---|---|
+| ![Orders](docs/screenshots/orders.png) | ![Order modal](docs/screenshots/order-modal.png) | ![Products](docs/screenshots/products.png) |
 
-<p align="center">
-	<a href="http://zuramai.github.io/mazer/demo">Demo Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="http://zuramai.github.io/mazer/docs">Documentation Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="https://github.com/zuramai/mazer/blob/main/README_INDONESIAN.md">Indonesian README</a>&nbsp;&nbsp;&nbsp;
-</p>
+| Dark mode | Mobile |
+|---|---|
+| ![Dark](docs/screenshots/dashboard-dark.png) | ![Mobile](docs/screenshots/dashboard-mobile.png) |
 
+---
 
-## Installation
+## 1. Quick start
 
-### Using a ready-made built (recommended)
+Requirements: Node.js 18+ and Yarn (Mazer ships a `yarn.lock`; plain `npm install` fails on an upstream peer-dependency conflict between Vite 5 and `vite-plugin-static-copy`).
 
-Download the latest release from the [releases page](https://github.com/zuramai/mazer/releases "releases page").
-Open the index HTML file and explore the source code.
-
-### Building yourself
-
-1. Clone the repository 
-```sh
-git clone https://github.com/zuramai/mazer
-```
-
-2. Install dependencies
-```sh
+```bash
+git clone <this-repo-url> nimbus-admin
+cd nimbus-admin
 yarn install
-# OR
-npm install
+
+yarn dev            # http://localhost:5173  (uses static data.json)
 ```
 
-3. Run it locally
-```sh
-npm run dev
+To use the REST API instead of the static file, open a second terminal:
+
+```bash
+yarn mock-api       # json-server on http://localhost:3001
 ```
 
-4. Open `http://localhost:5173` in your browser
+Then pick **Mock REST API** from the data-source dropdown at the top right of any page (or open `http://localhost:5173/?source=api`).
 
-### Building with Docker
+| Script | What it does |
+|---|---|
+| `yarn dev` | Vite dev server with hot reload |
+| `yarn build` | Production build into `dist/` (static files, deployable anywhere) |
+| `yarn preview` | Serve the production build locally |
+| `yarn mock-api` | json-server REST API on port 3001 (`PORT=4000 yarn mock-api` to change) |
+| `yarn generate-data` | Regenerate `src/static/data/data.json` (seeded, so output is identical each run) |
+| `yarn check` | Sanity checks for the analytics and query logic (8 checks, no test framework needed) |
 
-- Clone the repository `git clone https://github.com/zuramai/mazer`
-- Make sure you have Docker installed and run:
-    - `docker build -t mazer-frontend .`
-    - `docker run -it -d -p 5173:80 --name mazer mazer-frontend`
-    - Open `http://localhost:5173`
-### Using CDN 
-Simple example using CDN from [jsdelivr.net](https://www.jsdelivr.com/).
+---
 
-```html
-<!DOCTYPE html>
-<html lang="en">
+## 2. What was changed
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Mazer Admin Dashboard</title>
+### UI / UX
+- **Theme**: new teal brand palette applied by overriding Mazer's `!default` SCSS variables in one file ([`_theme.scss`](src/assets/scss/_theme.scss)), so buttons, links, sidebar, pagination and alerts all change together in light **and** dark mode without editing Mazer's own variable files.
+- **Branding**: new logo, favicon, page title and footer.
+- **Layout / navigation**: sidebar reorganised into a **Store** section (Dashboard, Orders, Products). Mazer's demo pages are kept under a **Mazer Template** heading so nothing from the original was lost.
+- **New components** ([`_nimbus.scss`](src/assets/scss/_nimbus.scss)): KPI cards, skeleton loaders, activity timeline, sortable table headers, product tiles, empty states, data-source switcher. They use Bootstrap 5.3 CSS variables (`--bs-*`), so a single rule set works in both themes.
 
-    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
+### Pages
+| Page | Highlights |
+|---|---|
+| **Dashboard** (`index.html`) | 4 KPI cards with % change vs the previous period, period selector (7/30/90 days), revenue + orders mixed chart (7D/30D/12M), monthly target radial with end-of-month projection, sales by category donut, top products, revenue by region, recent orders, inventory alerts, activity feed |
+| **Orders** (`orders.html`) | Status tabs with live counts, debounced search, payment and channel filters, sortable columns, windowed pagination, page-size selector, URL-synced state (shareable links like `orders.html?status=Pending`), CSV export of the current filter, order detail modal with status update + toast |
+| **Products** (`products.html`) | Inventory KPIs (low / out-of-stock cards act as filters), product grid with search, category and stock filters, 6 sort orders, rating stars, stock health bar, units and revenue joined from orders |
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
-</head>
+### Data
+- [`src/static/data/data.json`](src/static/data/data.json): 38 products, 140 customers, 1,262 orders over 12 months, recent activities. Generated by [`tools/generate-data.mjs`](tools/generate-data.mjs) with a seeded random generator, realistic seasonality (festive spike in Oct/Nov, weekend uplift, growth trend) and order statuses that depend on order age.
+- REST endpoints (json-server, all support `?_page`, `_limit`, `_sort`, `_order`, `q` and field filters):
 
-<body>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
-    <!-- Start content here -->
+| Endpoint | Used for |
+|---|---|
+| `GET /meta` | Store name, currency, reference date, monthly target |
+| `GET /orders` | Orders list (server-side filter, search, sort, pagination) |
+| `GET /orders/:id` | Order detail modal |
+| `PATCH /orders/:id` | Status update (persists to `.mock/db.json`) |
+| `GET /products` | Products page, dashboard widgets |
+| `GET /customers` | Customer records |
+| `GET /activities` | Activity feed |
 
-    <!-- End content -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+---
 
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
+## 3. How it works (logic)
 
-    <!-- Need: Apexcharts -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/apexcharts/apexcharts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/pages/dashboard.js"></script>
-</body>
-
-</html>
+```
+src/assets/js/nimbus/
+├── config.js      which source to use (?source= / localStorage / default "json")
+├── api.js         public api object + JsonAdapter + HttpAdapter
+├── query.js       in-memory filter/search/sort/paginate (json-server semantics)
+├── analytics.js   pure functions: KPIs, time series, breakdowns, targets, stock state
+├── format.js      Intl-based INR / date / relative-time formatting (en-IN)
+├── ui.js          badges, toasts, loading/error/empty states, chart theme, source switcher
+└── pages/
+    ├── dashboard.js
+    ├── orders.js
+    └── products.js
 ```
 
-#### CDN Prefix
+**One interface, two data sources (adapter pattern).** Pages only ever call the `api` object (`api.getOrders(query)`, `api.updateOrderStatus(id, status)`, ...). Behind it:
 
-You can use the url with a prefix like this:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo
-```
+- `JsonAdapter` downloads `data.json` once (the *promise* is cached, so parallel calls share one request), then answers each query in memory through `applyQuery()`. A small artificial latency keeps loading states visible and the behaviour identical to a network source. Writes are kept in memory for the session, and the UI says so.
+- `HttpAdapter` maps the same query object onto json-server URL parameters and reads the total count from the `X-Total-Count` header.
 
-A simple example:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css
-```
+Both return `{ items, total }`, so switching the source needs no page changes. Pointing the app at a real backend means changing `apiBase` (or `?apiBase=https://...`) as long as it follows the same conventions, or adding a third adapter.
 
-## Community Mazer-based open sources
+**Rendering.** Each page keeps a small `state` object. Data is fetched once in parallel with `Promise.all`; UI controls (period, chart range, filters) update `state` and re-render only the affected widgets, without re-fetching. Event delegation is used for table rows, tabs and pagination, so listeners are not re-attached after every render.
 
-- [CodeIgniter 4](https://github.com/irsyadulibad/mazer-codeigniter) by [@irsyadulibad](https://github.com/irsyadulibad)
-- [Laravel Mazer Starter](https://github.com/billalxcode/laravel-mazer-starter) by [@billalxcode](https://github.com/billalxcode)
-- [Nuxt](https://github.com/fzn0x/mazer-nuxt) by [@fzn0x](https://github.com/fzn0x)
-- [React JS Component Library](https://github.com/fachryansyah/react-mazer-ui) by [@fachryansyah](https://github.com/fachryansyah/)
-- [Adonisjs 5](https://github.com/afman42/mazer-adonisjs) by [@afman42](https://github.com/afman42/)
-- [Django](https://github.com/bimbims125/mazer-django) by [@bimbims125](https://github.com/bimbims125/)
-- [Flask](https://github.com/antheiz/mazer-flask) by [@antheiz](https://github.com/antheiz/)
-- [Symfony 6.3 (Mazer 2.1.0)](https://github.com/TheoD02/mazer-symfony-6.3/tree/mazer-2.1.0) by [@theod02](ttps://github.com/TheoD02)
-- [Spring-Thymeleaf](https://github.com/deyhay-enterprise/spring-project-mazer-template) by [@hi-rullah](https://github.com/hi-rullah)
-- [Ruby on Rails](https://github.com/noesya/mazer-rails) by [@noesya](https://github.com/noesya)
-- [Yii2](https://github.com/anovsiradj/yii2-theme-mazer) by [@anovsiradj](https://github.com/anovsiradj)
-- [Next JS](https://github.com/dipras/next-mazer) by [@dipras](https://github.com/dipras)
-- Did you make in another framework or tools? Open up Pull Requests and put yours here! 😃
+**Analytics conventions** (`analytics.js`):
+- Revenue excludes `Cancelled` and `Returned` orders; order counts include all orders.
+- KPI change = (current window - previous window of equal length) / previous window.
+- Periods are measured from the dataset's `referenceDate`, not the browser clock, so the sample data always looks current.
+- Monthly projection = month-to-date revenue / days elapsed * days in month.
 
-## Contributing
+**Robustness details**
+- Every request has a timeout (`AbortController`) and errors surface as an inline alert with a **Retry** button.
+- While typing in the orders search, out-of-order responses are discarded with a request counter.
+- Out-of-range pages (e.g. `?page=99`) are clamped.
+- All data inserted with `innerHTML` is passed through `escapeHtml()`.
+- Charts read colours when created, so a `MutationObserver` on `data-bs-theme` redraws them when Mazer's dark-mode switch flips.
+- `localStorage` access is wrapped in try/catch (private browsing, sandboxed frames).
 
-Please follow [Contributing Guide](./CONTRIBUTING.md) before contributing.
+**Responsiveness and accessibility**: Bootstrap grid breakpoints for every widget, columns hidden progressively on small screens (with the date moved under the order ID on phones), fewer chart labels on narrow screens, labelled form controls, `aria-sort` on sortable headers, keyboard-openable table rows (Enter / Space), `aria-live` regions for updating counts.
 
-## License
+---
 
-Mazer is under [MIT License](./LICENSE).
+## 4. Files added or modified
 
-## Author
+**Added**
+- `src/orders.html`, `src/products.html`, `src/partials/data-source.html`
+- `src/assets/js/nimbus/**` (data layer and page controllers)
+- `src/assets/scss/_theme.scss`, `src/assets/scss/_nimbus.scss`
+- `src/static/data/data.json`
+- `tools/generate-data.mjs`, `tools/mock-api.mjs`, `tools/check-analytics.mjs`
+- `docs/screenshots/*`
 
-Mazer is created by <a href="https://saugi.me">Saugi</a>.
+**Modified**
+- `src/index.html`: demo dashboard replaced by the data-driven one
+- `src/assets/scss/_variables.scss`: imports the theme; primary alert colour follows `$primary`
+- `src/assets/scss/app.scss`: imports the custom components
+- `src/sidebar-items.json`, `src/partials/footer.html`, `vite.config.js` (site title), logo and favicon SVGs
+- `package.json`: `mock-api`, `generate-data`, `check` scripts and `json-server` dev dependency
+- `.gitignore`: ignores the json-server working copy `.mock/`
 
-## Sponsors
+Mazer's build pipeline (Vite + Nunjucks templates + SCSS) is unchanged. The new page scripts are ES modules that Vite bundles in production (ApexCharts is imported from npm rather than loaded as a global).
 
-![zuramai's sponsors](https://raw.githubusercontent.com/zuramai/static/main/sponsors.svg)
+---
+
+## 5. Verification
+
+- `yarn check` passes all 8 logic checks (series totals match KPI totals, status counts add up, query engine behaviour, etc.).
+- The production build was exercised in headless Chromium in light mode, dark mode, at 1440px and 390px widths, and against both data sources (search, status tabs, sorting, modal, status update persisted through `PATCH`, CSV export) with no console errors.
+
+## 6. Credits
+
+- [Mazer](https://github.com/zuramai/mazer) by Ahmad Saugi, MIT License (see [LICENSE](LICENSE)).
+- Charts: [ApexCharts](https://apexcharts.com/). Icons: [Bootstrap Icons](https://icons.getbootstrap.com/). Mock API: [json-server](https://github.com/typicode/json-server).
+- Sample data is synthetic; names and orders are generated.
