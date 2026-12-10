@@ -1,0 +1,83 @@
+{% set title = 'Products' %}
+{% set filename = 'products.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row align-items-end g-3">
+            <div class="col-12 col-md-6">
+                <h3>Products &amp; Inventory</h3>
+                <p class="text-subtitle text-muted mb-0">Catalogue performance and stock levels</p>
+            </div>
+            <div class="col-12 col-md-6 d-flex flex-wrap gap-2 justify-content-md-end align-items-center">
+                <nav aria-label="breadcrumb" class="breadcrumb-header me-2">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Products</li>
+                    </ol>
+                </nav>
+                {% include 'src/partials/data-source.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <div id="products-error" class="mb-3"></div>
+
+    <section class="row" id="inventory-stats">
+        {% for i in range(4) %}
+        <div class="col-6 col-xl-3"><div class="card kpi-card"><div class="card-body">
+            <span class="skeleton mb-2" style="width:60%"></span><span class="skeleton" style="width:80%;height:1.6rem"></span>
+        </div></div></div>
+        {% endfor %}
+    </section>
+
+    <section class="card">
+        <div class="card-body">
+            <form class="toolbar" id="product-filters" role="search" onsubmit="return false">
+                <div class="toolbar-search">
+                    <label for="product-search" class="visually-hidden">Search products</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="search" id="product-search" class="form-control" placeholder="Name or SKU">
+                    </div>
+                </div>
+                <label for="category" class="visually-hidden">Category</label>
+                <select id="category" class="form-select"><option value="">All categories</option></select>
+                <label for="stock" class="visually-hidden">Stock level</label>
+                <select id="stock" class="form-select">
+                    <option value="">Any stock level</option>
+                    <option value="in">In stock</option>
+                    <option value="low">Low or out of stock</option>
+                    <option value="out">Out of stock</option>
+                </select>
+                <label for="product-sort" class="visually-hidden">Sort products</label>
+                <select id="product-sort" class="form-select ms-lg-auto">
+                    <option value="revenue">Sort: Top revenue</option>
+                    <option value="units">Sort: Most units sold</option>
+                    <option value="price-asc">Sort: Price, low to high</option>
+                    <option value="price-desc">Sort: Price, high to low</option>
+                    <option value="rating">Sort: Rating</option>
+                    <option value="stock">Sort: Stock, lowest first</option>
+                </select>
+            </form>
+            <small class="text-muted d-block mt-2" id="product-count" aria-live="polite"></small>
+        </div>
+    </section>
+
+    <section class="row g-3" id="product-grid">
+        {% for i in range(8) %}
+        <div class="col-12 col-sm-6 col-lg-4 col-xxl-3"><div class="card product-tile mb-0"><div class="card-body">
+            <span class="skeleton mb-3" style="height:110px"></span><span class="skeleton mb-2"></span><span class="skeleton" style="width:50%"></span>
+        </div></div></div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/nimbus/pages/products.js"></script>
+{% endblock %}
