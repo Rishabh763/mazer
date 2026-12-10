@@ -1,0 +1,114 @@
+{% set title = 'Orders' %}
+{% set filename = 'orders.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row align-items-end g-3">
+            <div class="col-12 col-md-6">
+                <h3>Orders</h3>
+                <p class="text-subtitle text-muted mb-0">Search, filter and update customer orders</p>
+            </div>
+            <div class="col-12 col-md-6 d-flex flex-wrap gap-2 justify-content-md-end align-items-center">
+                <nav aria-label="breadcrumb" class="breadcrumb-header me-2">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Orders</li>
+                    </ol>
+                </nav>
+                {% include 'src/partials/data-source.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <section class="card">
+        <div class="card-header pb-0">
+            <!-- Status tabs: counts filled from the data -->
+            <ul class="nav nav-pills flex-nowrap overflow-auto pb-2 gap-1" id="status-tabs" role="tablist"></ul>
+        </div>
+        <div class="card-body">
+            <form class="toolbar mb-3" id="filters" role="search" onsubmit="return false">
+                <div class="toolbar-search">
+                    <label for="search" class="visually-hidden">Search orders</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="search" id="search" class="form-control" placeholder="Order ID, customer or city">
+                    </div>
+                </div>
+                <label for="payment" class="visually-hidden">Payment method</label>
+                <select id="payment" class="form-select">
+                    <option value="">All payments</option>
+                    <option>UPI</option><option>Card</option><option>COD</option><option>Net Banking</option>
+                </select>
+                <label for="channel" class="visually-hidden">Sales channel</label>
+                <select id="channel" class="form-select">
+                    <option value="">All channels</option>
+                    <option>Website</option><option>Mobile App</option><option>Marketplace</option>
+                </select>
+                <div class="ms-auto d-flex gap-2">
+                    <button type="button" class="btn btn-light-secondary" id="reset-filters"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+                    <button type="button" class="btn btn-primary" id="export-csv"><i class="bi bi-download"></i> Export CSV</button>
+                </div>
+            </form>
+
+            <div id="orders-error" class="mb-3"></div>
+            <div class="table-responsive">
+                <table class="table table-hover table-sortable mb-0" aria-describedby="result-info">
+                    <thead>
+                        <tr>
+                            <th data-sort="id" scope="col">Order</th>
+                            <th data-sort="date" scope="col" class="d-none d-sm-table-cell">Date</th>
+                            <th data-sort="customerName" scope="col">Customer</th>
+                            <th data-sort="city" scope="col" class="d-none d-lg-table-cell">City</th>
+                            <th scope="col" class="d-none d-md-table-cell">Payment</th>
+                            <th data-sort="total" scope="col" class="text-end">Total</th>
+                            <th data-sort="status" scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-body"></tbody>
+                </table>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+                <div class="d-flex align-items-center gap-2">
+                    <small class="text-muted" id="result-info"></small>
+                    <label for="page-size" class="visually-hidden">Rows per page</label>
+                    <select id="page-size" class="form-select form-select-sm w-auto">
+                        <option>10</option><option selected>15</option><option>25</option><option>50</option>
+                    </select>
+                </div>
+                <nav aria-label="Orders pages"><ul class="pagination pagination-primary mb-0" id="pagination" style="flex-wrap:wrap"></ul></nav>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Order detail modal (Bootstrap 5) -->
+<div class="modal fade" id="order-modal" tabindex="-1" aria-labelledby="order-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="order-modal-title">Order</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="order-modal-body"></div>
+            <div class="modal-footer flex-wrap">
+                <label for="status-select" class="me-1 small text-muted">Update status</label>
+                <select id="status-select" class="form-select w-auto"></select>
+                <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="save-status">
+                    <span class="spinner-border spinner-border-sm me-1 d-none" aria-hidden="true"></span>Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/nimbus/pages/orders.js"></script>
+{% endblock %}
