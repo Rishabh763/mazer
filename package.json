@@ -10,7 +10,10 @@
     "rtl": "rtlcss -d \"dist/assets/compiled/css\" -e \".rtl.css\" && find . -type f -name '*.rtl.rtl.css' -delete",
     "prettify": "prettier --write 'dist/*.html'",
     "zip": "bestzip template.zip dist/*",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "mock-api": "json-server --watch src/static/data/data.json --port 3001",
+    "generate-data": "node tools/generate-data.mjs",
+    "dev:api": "echo Open http://localhost:5173/?source=api && vite"
   },
   "author": "zuramai",
   "license": "MIT",
@@ -72,6 +75,7 @@
     "bestzip": "^2.2.1",
     "browser-sync": "^2.27.11",
     "browser-sync-webpack-plugin": "^2.3.0",
+    "json-server": "0.17.4",
     "postcss": "^8.4.20",
     "prettier": "^3.0.3",
     "release-it": "^15.5.1",
