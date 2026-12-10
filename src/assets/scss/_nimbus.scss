@@ -5,7 +5,8 @@
 // =====================================================================
 
 // ---------- Extra stats-icon colours (extends Mazer's .stats-icon) ----
-.stats-icon {
+// :root raises specificity above the dark theme's `html[data-bs-theme=dark] .stats-icon`.
+:root .stats-icon {
     &.teal  { background-color: #14b8a6; }
     &.amber { background-color: #f59e0b; }
     &.indigo { background-color: #6366f1; }
@@ -27,6 +28,7 @@
         font-weight: 800;
         margin-bottom: .35rem;
         font-variant-numeric: tabular-nums;
+        @media (max-width: 575.98px) { font-size: 1.1rem; }
     }
     .kpi-delta {
         font-size: .78rem;
@@ -158,3 +160,4 @@
 
 // Toast container sits above the sidebar on mobile.
 #toast-stack { z-index: 1090; }
+.cursor-pointer { cursor: pointer; }

@@ -12,3 +12,5 @@ dist.zip
 .pnp.*
 dist/*
 template.zip
+# json-server working copy (npm run mock-api)
+.mock/

@@ -1,0 +1,14 @@
+<!-- Data source switcher: wired up by initSourceSwitcher() in assets/js/nimbus/ui.js -->
+<div class="dropdown">
+    <button class="btn btn-sm btn-outline-primary dropdown-toggle source-pill" type="button" id="source-toggle"
+        data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choose data source">
+        <i class="bi bi-database me-1"></i>Data source
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="source-toggle">
+        <li><h6 class="dropdown-header">Load data from</h6></li>
+        <li><a class="dropdown-item" href="#" data-set-source="json"><i class="bi bi-filetype-json me-2"></i>Static data.json</a></li>
+        <li><a class="dropdown-item" href="#" data-set-source="api"><i class="bi bi-cloud-arrow-down me-2"></i>Mock REST API (:3001)</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><span class="dropdown-item-text small text-muted">Start the API with<br><code>npm run mock-api</code></span></li>
+    </ul>
+</div>

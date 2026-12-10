@@ -11,9 +11,10 @@
     "prettify": "prettier --write 'dist/*.html'",
     "zip": "bestzip template.zip dist/*",
     "preview": "vite preview",
-    "mock-api": "json-server --watch src/static/data/data.json --port 3001",
+    "mock-api": "node tools/mock-api.mjs",
     "generate-data": "node tools/generate-data.mjs",
-    "dev:api": "echo Open http://localhost:5173/?source=api && vite"
+    "dev:api": "echo Open http://localhost:5173/?source=api && vite",
+    "check": "node tools/check-analytics.mjs"
   },
   "author": "zuramai",
   "license": "MIT",
