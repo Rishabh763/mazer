@@ -1,0 +1,21 @@
+// =====================================================================
+// Nimbus Commerce brand theme
+// ---------------------------------------------------------------------
+// Imported at the top of _variables.scss. Every Mazer/Bootstrap colour
+// variable is declared with !default, so setting a value here (before
+// those declarations run) re-themes the whole template, light and dark,
+// without editing Mazer's own variable files.
+// =====================================================================
+
+$brand-teal:        #0f766e; // primary (5.4:1 contrast with white text)
+$brand-teal-dark:   #115e59;
+$brand-amber:       #f59e0b; // accent for highlights / warnings
+$brand-ink:         #1e293b; // headings & sidebar text
+
+$primary:                      $brand-teal;
+$sidebar-link-color:           $brand-ink;
+$sidebar-link-hover-color:     $brand-teal;
+$sidebar-link-hover-bg:        rgba(15, 118, 110, .08);
+$headings-color:               $brand-ink;
+$page-auth-right-bg:           linear-gradient(135deg, $brand-teal, $brand-teal-dark);
+$horizontal-submenu-link-hover-color: $brand-teal;

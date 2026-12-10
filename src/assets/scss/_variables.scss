@@ -11,6 +11,9 @@
 
 $dark-mode: false !default;
 
+// Custom brand theme (Nimbus Commerce). Must come before the !default declarations below.
+@import "./theme";
+
 
 // Mazer Variables
 @import "~bootstrap/scss/functions";
@@ -28,7 +31,7 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: $primary
     ),
     secondary: (
         text-color: #383d41,

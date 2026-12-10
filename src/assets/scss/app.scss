@@ -19,3 +19,6 @@ body .bi::before, [class^=bi-]::before, [class*=" bi-"]::before {
 
 // Mazer CSS
 @import "./mazer";
+
+// Nimbus Commerce custom components (theme-aware via CSS variables)
+@import "./nimbus";
